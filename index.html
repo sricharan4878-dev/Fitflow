@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FitMint · Workout & Diet Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- SCREEN 0: CINEMATIC SPLASH -->
+    <section id="screen-splash" class="screen active screen-splash">
+      <div class="splash-bg">
+        <div class="splash-gradient"></div>
+        <div class="splash-noise"></div>
+      </div>
+      <div class="splash-content">
+        <div class="splash-logo">FITMINT</div>
+        <p class="splash-tagline">Transform starts here.</p>
+        <p class="splash-sub">Your body. Your rules. One day at a time.</p>
+
+        <div class="splash-loader">
+          <div class="ring"></div>
+          <span>Preparing your space…</span>
+        </div>
+
+        <button id="btn-begin" class="btn-primary splash-btn">
+          Begin
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 0.5: AI COACH CHAT INTRO -->
+    <section id="screen-chat" class="screen screen-chat">
+      <div class="chat-header">
+        <div class="coach-avatar">M</div>
+        <div>
+          <div class="coach-name">Mint</div>
+          <div class="coach-role">Your AI fitness coach</div>
+        </div>
+      </div>
+
+      <div class="chat-body">
+        <div class="bubble coach">
+          👋 Hey! I’m <strong>Mint</strong>. I’ll build today’s workout + diet plan for you.
+        </div>
+        <div class="bubble coach">
+          I’ll just ask a few quick things about your body and your time today.
+        </div>
+        <div class="bubble coach">
+          You choose the exercises, I handle the calories, protein and timers. Deal?
+        </div>
+      </div>
+
+      <div class="chat-footer">
+        <button id="btn-chat-next" class="btn-primary full">
+          Let’s start →
+        </button>
+        <p class="chat-hint">Takes less than a minute.</p>
+      </div>
+    </section>
+
+    <!-- STEP NAV (shows after chat) -->
+    <nav id="step-nav" class="step-nav hidden">
+      <div class="step-dot active" data-step="profile">1 · Profile</div>
+      <div class="step-dot" data-step="summary">2 · Diet & goals</div>
+      <div class="step-dot" data-step="workouts">3 · Workouts</div>
+      <div class="step-dot" data-step="timer">4 · Timer</div>
+    </nav>
+
+    <!-- SCREEN 1: PROFILE -->
+    <section id="screen-profile" class="screen screen-card">
+      <h2>Step 1 · Your details</h2>
+      <p class="sub">
+        I’ll use this to calculate BMI, daily protein, and today’s workout calorie target.
+      </p>
+
+      <form id="profile-form" class="form">
+        <div class="row-2">
+          <div class="field">
+            <label>What should I call you? *</label>
+            <input type="text" id="nickname" placeholder="Sri / Champ / Beast…" required />
+          </div>
+          <div class="field">
+            <label>Gym time today (minutes) *</label>
+            <input type="number" id="totalMinutes" min="20" max="180" value="60" required />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Weight (kg) *</label>
+            <input type="number" id="weight" min="30" max="200" required />
+          </div>
+          <div class="field">
+            <label>Height (cm) *</label>
+            <input type="number" id="height" min="130" max="220" required />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Goal</label>
+            <select id="goal">
+              <option value="loss">Weight loss</option>
+              <option value="gain">Weight gain</option>
+              <option value="fit">General fitness</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Diet type</label>
+            <select id="dietType">
+              <option value="veg">Vegetarian</option>
+              <option value="nonveg">Non-veg</option>
+              <option value="mix">Mixed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <p class="field-label-alt">How do you feel about today’s session?</p>
+          <div class="chip-row" id="mood-chips">
+            <button type="button" class="chip" data-mood="chill">🧊 Chill but consistent</button>
+            <button type="button" class="chip" data-mood="normal">🙂 Normal day</button>
+            <button type="button" class="chip" data-mood="beast">🔥 Beast mode</button>
+            <button type="button" class="chip" data-mood="comeback">🚀 Comeback day</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary full">
+          Continue · Show my numbers →
+        </button>
+      </form>
+    </section>
+
+    <!-- SCREEN 2: SUMMARY (BMI / PROTEIN / CALS / DIET) -->
+    <section id="screen-summary" class="screen screen-card">
+      <h2>Step 2 · Your snapshot</h2>
+      <p class="sub" id="summary-line">
+        Here’s what your body & goals say for today.
+      </p>
+
+      <div class="summary-grid">
+        <article class="summary-card">
+          <h3>BMI & weight range</h3>
+          <div class="tag-row" id="bmi-tags"></div>
+          <p class="big-number" id="bmi-value">–</p>
+          <p class="card-text" id="bmi-text"></p>
+        </article>
+
+        <article class="summary-card">
+          <h3>Daily protein target</h3>
+          <div class="tag-row" id="protein-tags"></div>
+          <p class="big-number" id="protein-range">– g/day</p>
+          <p class="card-text" id="protein-text"></p>
+        </article>
+
+        <article class="summary-card">
+          <h3>Workout calorie goal</h3>
+          <div class="tag-row" id="cal-tags"></div>
+          <p class="big-number" id="calorie-target">– kcal</p>
+          <p class="card-text" id="calorie-text"></p>
+        </article>
+
+        <article class="summary-card">
+          <h3>Diet idea for today</h3>
+          <div class="tag-row" id="diet-tags"></div>
+          <ul id="diet-list" class="diet-list"></ul>
+        </article>
+      </div>
+
+      <div class="buttons-row">
+        <button class="btn-secondary" id="btn-summary-back">← Edit details</button>
+        <button class="btn-primary" id="btn-summary-next">Looks good · Choose workouts →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: WORKOUT SELECTION -->
+    <section id="screen-workouts" class="screen screen-card">
+      <h2>Step 3 · Choose today’s blocks</h2>
+      <p class="sub" id="workout-line"></p>
+
+      <div id="workout-list" class="workout-list"></div>
+
+      <p class="time-summary">
+        Selected time:
+        <strong><span id="total-selected-min">0</span> min</strong>
+        <span id="time-comment"></span>
+      </p>
+
+      <div class="buttons-row">
+        <button class="btn-secondary" id="btn-workouts-back">← Back</button>
+        <button class="btn-primary" id="btn-workouts-next">Next · Timer mode →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: TIMER -->
+    <section id="screen-timer" class="screen screen-card">
+      <h2>Step 4 · Timer mode</h2>
+      <p class="sub" id="plan-line">
+        We’ll go block by block. When time is up, I mark it as done and cue the next one.
+      </p>
+
+      <p id="task-title" class="task-title">No block selected yet.</p>
+      <ul id="task-list" class="task-list"></ul>
+
+      <p id="timer-label" class="timer-label">Timer: 00:00</p>
+
+      <div class="buttons-row">
+        <button class="btn-secondary" id="btn-timer-back">← Edit workouts</button>
+        <button class="btn-primary" id="btn-start-task">Start first block</button>
+      </div>
+
+      <p id="status-line" class="status status-info"></p>
+      <p id="reminder-line" class="reminder"></p>
+
+      <div class="streak-card">
+        <p id="streak-main" class="streak-main">0 days completed</p>
+        <p id="streak-note" class="streak-note">
+          Finish all blocks to grow your streak.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
